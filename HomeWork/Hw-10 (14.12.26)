@@ -1,0 +1,85 @@
+#include <algorithm>
+#include <iostream>
+#include <windows.h>
+using namespace std;
+
+void processArray(int arr[], int n)
+{
+    cout << "Введите элементы массива int:" << endl;
+
+    for (int i = 0; i < n; i++)
+    {
+        cin >> arr[i];
+    }
+
+    sort(arr, arr + n);
+
+    cout << "Отсортированный массив int:" << endl;
+
+    for (int i = 0; i < n; i++)
+    {
+        cout << arr[i] << " ";
+    }
+
+    cout << endl;
+}
+
+void processArray(double arr[], int n)
+{
+    cout << "Введите элементы массива double:" << endl;
+
+    for (int i = 0; i < n; i++)
+    {
+        cin >> arr[i];
+    }
+
+    sort(arr, arr + n);
+
+    cout << "Отсортированный массив double:" << endl;
+
+    for (int i = 0; i < n; i++)
+    {
+        cout << arr[i] << " ";
+    }
+
+    cout << endl;
+}
+
+void processArray(string arr[], int n)
+{
+    cout << "Введите элементы массива string:" << endl;
+
+    for (int i = 0; i < n; i++)
+    {
+        cin >> arr[i];
+    }
+
+    sort(arr, arr + n);
+
+    cout << "Отсортированный массив string:" << endl;
+
+    for (int i = 0; i < n; i++)
+    {
+        cout << arr[i] << " ";
+    }
+
+    cout << endl;
+}
+
+int main()
+{
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
+    int n;
+    cout << "Введите размер массива: ";
+    cin >> n;
+    
+    int* arrInt = new int[n];
+    double* arrDouble = new double[n];
+    string* arrString = new string[n];
+    processArray(arrInt, n);
+
+    processArray(arrDouble, n);
+
+    processArray(arrString, n);
+}
