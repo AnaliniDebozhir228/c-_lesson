@@ -1,0 +1,46 @@
+#include <iostream>
+#include <windows.h>
+using namespace std;
+
+double sr1(int a[], int n) {
+    double s = 0;
+    for (int i = 0; i < n; i++) s += a[i];
+    return s / n;
+}
+double sr2(int a[][100], int n, int m) {
+    double s = 0;
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < m; j++) s += a[i][j];
+    return s / (n * m);
+}
+int min1(int a[], int n) {
+    int x = a[0];
+    for (int i = 1; i < n; i++)
+        if (a[i] < x) x = a[i];
+    return x;
+}
+int min2(int a[][100], int n, int m) {
+    int x = a[0][0];
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < m; j++)
+            if (a[i][j] < x) x = a[i][j];
+    return x;
+}
+
+int main() {
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
+    int a[100], b[100][100], n, m;
+
+    cin >> n;
+    for (int i = 0; i < n; i++) 
+        cin >> a[i];
+    cout << sr1(a, n) << " " << min1(a, n) << endl;
+
+    cin >> n >> m;
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < m; j++) 
+            cin >> b[i][j];
+
+    cout << sr2(b, n, m) << " " << min2(b, n, m);
+}
